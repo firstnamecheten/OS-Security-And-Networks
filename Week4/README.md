@@ -1,27 +1,20 @@
-# Lab 4: A Practical Approach to Understanding System Internals ( Data Types and OS Memory Management )
-
----
+# Lab 4 - Understanding Data Types and OS Memory Management
 
 ## Introduction
 
-Data types form the foundation of programming and operating system interaction. Whenever a programmer declares a variable, the operating system allocates memory to store that data. Understanding how memory is allocated and managed is essential for writing efficient, secure, and reliable programs.
-
-This lab explores data type sizes, process memory organization, memory segments, pointers, stack memory, and heap memory in Linux systems.
-
----
+This lab explores how Linux allocates memory for different data types and how variables are stored in various memory regions such as the Stack, Heap, Data, and BSS segments.
 
 ## Learning Objectives
 
-- Understand how different data types occupy memory.
-- Learn how the operating system allocates memory.
-- Explore process memory segments.
-- Understand the difference between stack and heap memory.
-- Learn how pointers reference memory locations.
-- Observe memory addresses of variables during execution.
+- Understand data type sizes
+- Explore process memory segments
+- Learn Stack and Heap memory allocation
+- Understand pointers and memory addresses
+- Observe memory allocation during execution
 
 ---
 
-## Program 1 - Data Type Size Exploration
+## Program 1 - Data Type Sizes
 
 ### Compile
 
@@ -35,28 +28,13 @@ gcc file1.c -o file1
 ./file1
 ```
 
-### Expected Result
-
-The program displays the size of various data types on the current system.
-
-Example:
-
-```text
-char = 1 byte
-int = 4 bytes
-float = 4 bytes
-double = 8 bytes
-long = 8 bytes
-pointer = 8 bytes
-```
-
 ### Observation
 
-The output confirms how a 64-bit Linux system allocates memory for different primitive data types.
+The program displays the size of common data types such as `char`, `int`, `float`, `double`, and pointers on a 64-bit Linux system.
 
 ---
 
-## Program 2 - Memory Segment Address Mapping
+## Program 2 - Memory Segment Mapping
 
 ### Compile
 
@@ -70,30 +48,20 @@ gcc file2.c -o file2
 ./file2
 ```
 
-### Expected Result
-
-The program displays the memory addresses of variables stored in different memory segments.
-
-Example:
-
-```text
-Global Variable Address: 0x...
-Static Variable Address: 0x...
-Heap Variable Address: 0x...
-Local Variable Address: 0x...
-```
-
 ### Observation
 
-The output demonstrates that:
+The program displays memory addresses of:
 
-- Stack variables occupy high memory addresses.
-- Heap variables occupy lower memory addresses.
-- Global and static variables are stored in dedicated data segments.
+- Global variables
+- Static variables
+- Heap variables
+- Local variables
+
+This demonstrates how different memory segments are organized.
 
 ---
 
-## Program 3 - Pointer and Heap Memory Allocation
+## Program 3 - Pointer and Heap Allocation
 
 ### Compile
 
@@ -107,48 +75,44 @@ gcc file3.c -o file3
 ./file3
 ```
 
-### Expected Result
-
-The program displays:
-
-```text
-Pointer Address: 0x...
-Heap Address: 0x...
-Stored Value: 30
-```
-
 ### Observation
 
-The pointer variable itself is stored on the stack, while the memory allocated using malloc() is located in the heap.
+The program shows:
+
+- Pointer address
+- Heap memory address
+- Stored value
+
+The pointer is stored on the Stack while dynamically allocated memory resides in the Heap.
 
 ---
 
-## Process Memory Segments
+## Memory Segments
 
 | Segment | Purpose |
 |----------|----------|
-| Text | Stores executable program instructions |
-| Data | Stores initialized global variables |
-| BSS | Stores uninitialized global variables |
-| Heap | Stores dynamically allocated memory |
-| Stack | Stores local variables and function calls |
+| Text | Executable instructions |
+| Data | Initialized global variables |
+| BSS | Uninitialized global variables |
+| Heap | Dynamic memory allocation |
+| Stack | Local variables and function calls |
 
 ---
 
-## Key Concepts Learned
+## Key Concepts
 
-- Data types determine how much memory the operating system allocates.
-- Memory is divided into separate segments with different purposes.
-- The stack grows automatically during function calls.
-- The heap is used for dynamic memory allocation.
+- Data types occupy different amounts of memory.
+- Memory is divided into separate segments.
+- Stack memory is managed automatically.
+- Heap memory is allocated using `malloc()`.
 - Pointers store memory addresses.
-- Virtual memory allows processes to execute independently and securely.
+- Virtual memory provides process isolation.
 
 ---
 
-## Summary of Results
+## Summary
 
-This lab demonstrated how Linux manages memory for programs. The experiments verified data type sizes, process memory segmentation, stack and heap allocation, and pointer behavior. The results showed that stack addresses are typically higher than heap addresses and that pointers can be used to access dynamically allocated memory.
+The lab demonstrated data type sizes, memory segmentation, pointer usage, and Stack and Heap allocation in Linux. The results showed how programs organize and access memory during execution.
 
 ---
 
@@ -162,7 +126,6 @@ This lab demonstrated how Linux manages memory for programs. The experiments ver
 | ./file1 | Run Program 1 |
 | ./file2 | Run Program 2 |
 | ./file3 | Run Program 3 |
-| echo $? | Display exit status |
-| malloc() | Allocate heap memory |
-| free() | Release heap memory |
-| sizeof() | Determine data type size |
+| malloc() | Allocate Heap memory |
+| free() | Release Heap memory |
+| sizeof() | Get data type size |
