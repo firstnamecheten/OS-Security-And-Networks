@@ -136,9 +136,14 @@ This task investigates CPU scheduling using the Shortest Job First (SJF) algorit
 ## Observations
 
 - SJF selects the process with the shortest burst time
-- Preemptive SJF can interrupt a running process
-- Non-Preemptive SJF runs a process until completion
-- Preemptive SJF generally produced lower AWT and ATT
+- Preemptive SJF can interrupt a running process. It does "context switching" according to lower burst time. It there is tiebreak FCFS rule is applied.
+- Non-Preemptive SJF runs a process until completion. It does not have "context switching". It there is tiebreak FCFS rule is applied.
+- Preemptive SJF generally produced lower AWT and ATT in this CPU Scheduling task.
+
+## Formula
+
+- Turnaround time = CT - AT
+- Waiting time = TT - BT
 
 ## Summary
 
