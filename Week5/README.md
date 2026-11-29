@@ -142,8 +142,8 @@ This task investigates CPU scheduling using the Shortest Job First (SJF) algorit
 
 ## Formula
 
-- Turnaround time = CT - AT
-- Waiting time = TT - BT
+- Turnaround Time (TT) = CT - AT
+- Waiting Time (WT) = TT - BT
 
 ## Summary
 
