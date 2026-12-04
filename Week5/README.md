@@ -118,33 +118,3 @@ quit
 
 The lab verified the locations of BSS, Heap, and Stack memory regions and demonstrated Linux virtual memory organization using GDB. 
 
-
----
-# CPU Scheduling with SJF (Preemptive and Non-Preemptive)
-
-## Introduction
-
-This task investigates CPU scheduling using the Shortest Job First (SJF) algorithm in both Preemptive and Non-Preemptive modes.
-
-## Learning Objectives
-
-- Understand SJF scheduling
-- Compare Preemptive and Non-Preemptive methods
-- Calculate Waiting Time and Turnaround Time
-- Analyze scheduling performance using Gantt charts
-
-## Observations
-
-- SJF selects the process with the shortest burst time
-- Preemptive SJF can interrupt a running process. It does "context switching" according to lower burst time. It there is tiebreak FCFS rule is applied.
-- Non-Preemptive SJF runs a process until completion. It does not have "context switching". It there is tiebreak FCFS rule is applied.
-- Preemptive SJF generally produced lower AWT and ATT in this CPU Scheduling task.
-
-## Formula
-
-- Turnaround Time (TT) = CT - AT
-- Waiting Time (WT) = TT - BT
-
-## Summary
-
-The task compared Preemptive and Non-Preemptive SJF scheduling methods using Gantt charts, AWT and ATT. The results showed how scheduling decisions affect waiting time and turnaround time, and helped identify the better scheduling approach.
