@@ -1,4 +1,35 @@
-# Lab 2 - CPU Scheduling Algorithms
+# Lab 8.1 - CPU Scheduling with SJF (Preemptive and Non-Preemptive)
+
+## Introduction
+
+This task investigates CPU scheduling using the Shortest Job First (SJF) algorithm in both Preemptive and Non-Preemptive modes.
+
+## Learning Objectives
+
+- Understand SJF scheduling
+- Compare Preemptive and Non-Preemptive methods
+- Calculate Waiting Time and Turnaround Time
+- Analyze scheduling performance using Gantt charts
+
+## Observations
+
+- SJF selects the process with the shortest burst time
+- Preemptive SJF can interrupt a running process. It does "context switching" according to lower burst time. It there is tiebreak FC>
+- Non-Preemptive SJF runs a process until completion. It does not have "context switching". It there is tiebreak FCFS rule is applie>
+- Preemptive SJF generally produced lower AWT and ATT in this CPU Scheduling task.
+
+## Formula
+
+- Turnaround Time (TT) = CT - AT
+- Waiting Time (WT) = TT - BT
+
+## Summary
+
+The task compared Preemptive and Non-Preemptive SJF scheduling methods using Gantt charts, AWT and ATT. The results showed how sched>
+
+------
+
+# Lab 8.2 - CPU Scheduling Algorithms
 
 ## Introduction
 This lab implemented CPU scheduling algorithms including FCFS, SJF, Round Robin, Priority Scheduling, and SRTF. Gantt charts and scheduling metrics were calculated for each workload.
