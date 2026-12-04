@@ -25,3 +25,11 @@ TAT = CT - AT
 WT = TAT - BT
 Average TAT = ΣTAT / n
 Average WT = ΣWT / n
+
+## Observation
+All scheduling problems were solved using the required algorithms. Gantt charts, completion times, turnaround times, waiting times, and averages were calculated according to the given rules.
+
+## Summary
+The lab demonstrated the implementation and analysis of CPU scheduling algorithms. Different scheduling techniques produced different execution orders and performance metrics, illustrating how process scheduling affects system efficiency.
+
+
