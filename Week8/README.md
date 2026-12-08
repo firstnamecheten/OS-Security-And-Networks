@@ -25,7 +25,7 @@ This task investigates CPU scheduling using the Shortest Job First (SJF) algorit
 
 ## Summary
 
-The task compared Preemptive and Non-Preemptive SJF scheduling methods using Gantt charts, AWT and ATT. The results showed how sched>
+This task compared Preemptive and Non-Preemptive SJF scheduling using Gantt charts, AWT, and ATT. The results showed that Preemptive SJF generally achieved better performance by reducing waiting time and turnaround time, although both methods can produce the same results in certain situations. The exercise strengthened understanding of CPU scheduling and process management concepts.
 
 ------
 
