@@ -15,89 +15,39 @@ This lab introduces C functions and Linux process management. The exercises demo
 
 ---
 
-## Programs
+## Libraries Used
 
-### 1. Process Creation using fork()
+1. **stdio.h** - Provides input/output functions such as `printf()`.
+2. **unistd.h** - Provides system calls such as `fork()` and `getpid()`.
+3. **sys/types.h** - Defines system data types such as `pid_t`.
 
-#### Compile and Run
+---
 
-```bash
-gcc process_creation.c -o process_creation
-./process_creation
-```
-
-#### Observation
-
-- fork() creates a child process.
+## Observation
+### Process Creation
+- fork() creates a new child process.
+- The child process is a copy of the parent process.
 - Parent and child execute independently.
-- Both processes print their own PID.
 
----
+### Process IDs (PID)
+- Every process has a unique Process ID (PID).
+- The operating system uses the PID to identify and manage processes.
+- Parent and child processes have different PIDs.
 
-### 2. Function Call (No Arguments, No Return Value)
+### Functions in C
+- Functions help organize code into reusable blocks.
+- Functions can be created with or without arguments.
+- Functions can return values to the calling program.
 
-#### Compile and Run
+### Multiple Process Creation
+- Multiple fork() calls create additional processes.
+- The number of processes increases as fork() is executed by existing processes.
+- Process relationships can be represented using a process tree.
 
-```bash
-gcc function1.c -o function1
-./function1
-```
-
-#### Observation
-
-- The function executes without receiving parameters.
-- No value is returned to the caller.
-
----
-
-### 3. Function Call (With Arguments and Return Value)
-
-#### Compile and Run
-
-```bash
-gcc function2.c -o function2
-./function2
-```
-
-#### Observation
-
-- Arguments are passed to the function.
-- The function performs calculations.
-- A result is returned to the main program.
-
----
-
-### 4. Multiple Process Creation using fork()
-
-#### Compile and Run
-
-```bash
-gcc multiple_fork.c -o multiple_fork
-./multiple_fork
-```
-
-#### Observation
-
-- Two fork() calls create multiple processes.
-- Total processes created = 4.
-- Parent-child relationships can be represented using a process tree.
-
----
-
-### 5. Parent and Child Memory Isolation
-
-#### Compile and Run
-
-```bash
-gcc parent_child_memory.c -o parent_child_memory
-./parent_child_memory
-```
-
-#### Observation
-
+### Memory Isolation
 - Parent and child processes have separate memory spaces.
-- Changing a variable in the child does not affect the parent.
-- Both processes maintain independent copies of memory.
+- Changes made by the child process do not affect the parent process.
+- Each process maintains its own copy of variables.
 
 ---
 
