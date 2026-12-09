@@ -1,184 +1,126 @@
-# Lab 2 - C Programming Basics
+# Lab 3 - Investigating Process Lifecycles and OS Interaction
 
 ## Introduction
 
-This lab introduces basic C programming concepts including program structure, compilation, execution, variables, and output generation.
+This lab explores how C programs interact with the Linux operating system through processes, process IDs, exit codes, user input, and execution control.
 
 ## Learning Objectives
 
-- Understand C program structure
-- Compile and run C programs
-- Create and execute source files
-- Verify program output
+- Understand processes and process IDs
+- Learn PID and PPID concepts
+- Understand exit codes
+- Practice stdin and stdout
+- Use conditional execution
 
 ---
 
-## Programs
-
-### Compile and Run
-
-```bash
-gcc hello.c -o hello
-./hello
-```
-
-```bash
-gcc hello1.c -o hello1
-./hello1
-```
-
-```bash
-gcc hello2.c -o hello2
-./hello2
-```
-
-```bash
-gcc hello3.c -o hello3
-./hello3
-```
-
-```bash
-gcc hello4.c -o hello4
-./hello4
-```
-
-```bash
-gcc hello5.c -o hello5
-./hello5
-```
-
-```bash
-gcc hello6.c -o hello6
-./hello6
-```
-
-## Observation
-
-All programs compiled successfully and displayed their expected output.
-
-## Summary
-
-The lab demonstrated C source code creation, compilation using GCC, program execution, and output verification in Linux.
-
----
-
-# Lab 2.1 - C Libraries, Linking and ELF Structure
-
-## Introduction
-
-This lab explores C libraries, static and dynamic linking, and the structure of ELF executables in Linux.
-
-## Learning Objectives
-
-- Understand C libraries
-- Compare static and dynamic linking
-- Explore ELF executables
-- Use `ldd` and `readelf`
-
----
-
-## Program
-
-### procinfo.c
-
-Displays:
-
-- Process ID (PID)
-- Parent Process ID (PPID)
-- Current Time
-- Executable Path
-
----
-
-## Static Executable
+## Task 1 - Long Running Process
 
 ### Compile
 
 ```bash
-gcc -static procinfo.c -o procinfo_static
+gcc task1_alive.c -o task1
+```
+
+### Run                                                                                                                                                            ```bash
+./task1 &
+```
+
+### Observation
+
+The process remains active for a short period and can be monitored while running.
+
+---
+
+## Task 2 - Process Identity
+
+### Compile
+
+```bash
+gcc task2_identity.c -o task2
 ```
 
 ### Run
 
 ```bash
-./procinfo_static
+./task2
 ```
 
-### Observation
-
-The executable contains all required library code and runs independently.
+### Observation                                                                                                                                                           Displays the Process ID (PID) and Parent Process ID (PPID), showing that every process has a unique identity.
 
 ---
 
-## Dynamic Executable
+## Task 3 - Exit Codes
 
 ### Compile
 
 ```bash
-gcc procinfo.c -o procinfo_dynamic
+gcc task3_exit.c -o task3
 ```
 
 ### Run
 
 ```bash
-./procinfo_dynamic
+./task3
+echo $?
 ```
 
 ### Observation
 
-The executable loads shared libraries at runtime.
+- `0` = Success
+- `1` = Failure
 
----
+Exit codes allow programs to communicate status to the operating system.                                                       ---                                                                                                                                                                        ## Task 4 - Standard Input and Output
 
-## Check Dependencies
-
-```bash
-ldd procinfo_dynamic
-```
-
-Displays shared libraries such as:
-
-```text
-libc.so.6
-ld-linux
-```
-
----
-
-## Inspect ELF Header
+### Compile
 
 ```bash
-readelf -h procinfo_dynamic
+gcc task4_input.c -o task4
 ```
 
-Displays:
+### Run
 
-- ELF type
-- Architecture
-- Entry point
-- Program headers
-- Section headers
+```bash
+./task4
+```
+
+### Observation
+
+Uses `scanf()` to receive user input and `printf()` to display output.
 
 ---
 
-## Static vs Dynamic Linking
+## Task 5 - Conditional Execution
 
-| Feature | Static | Dynamic |
-|----------|----------|----------|
-| Size | Larger | Smaller |
-| Libraries | Included | External |
-| Memory Usage | Higher | Lower |
-| Updates | Recompile Required | Shared Library Updates |
+### Compile
+
+```bash
+gcc task5_control.c -o task5                                                                                                                                ### Run
+
+```bash
+./task5
+```
+
+### Observation
+
+The program performs different actions based on user input and returns different exit codes.
 
 ---
 
 ## Key Concepts
 
-- Header files provide declarations.
-- Libraries contain executable code.
-- Static executables are self-contained.
-- Dynamic executables use shared libraries.
-- ELF files can be inspected with Linux tools.
+- Programs execute as processes.
+- Every process has a PID and PPID.
+- Exit codes indicate success or failure.
+- stdin accepts user input.
+- stdout displays output.
+- Conditional statements control execution flow.
+
+---
+
+## Summary
+
+The lab demonstrated process creation, process identification, exit codes, user input/output, and interaction between C programs and the Linux operating system.                                                                             ---
 
 ---
 
@@ -186,16 +128,13 @@ Displays:
 
 | Command | Purpose |
 |----------|----------|
-| gcc procinfo.c -o procinfo_dynamic | Build dynamic executable |
-| gcc -static procinfo.c -o procinfo_static | Build static executable |
-| ./procinfo_dynamic | Run dynamic executable |
-| ./procinfo_static | Run static executable |
-| ldd file | Show dependencies |
-| readelf -h file | Show ELF header |
-| ls -lh | Check file size |
+| gcc file.c -o file | Compile program |
+| ./file | Run program |
+| ps | Show running processes |
+| ps aux | Detailed process list |
+| echo $? | Show exit code |
+| getpid() | Get process ID |
+| getppid() | Get parent process ID |
+| sleep() | Pause execution |​‌
 
 ---
-
-## Summary
-
-The lab demonstrated C libraries, static and dynamic linking, executable dependencies, and ELF structure analysis using Linux development tools.
