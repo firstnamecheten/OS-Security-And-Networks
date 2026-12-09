@@ -1,137 +1,112 @@
-# Lab 3 - Investigating Process Lifecycles and OS Interaction
+# Lab 4 - Understanding Data Types and OS Memory Management
 
 ## Introduction
 
-This lab explores how C programs interact with the Linux operating system through processes, process IDs, exit codes, user input, and execution control.
+This lab explores how Linux allocates memory for different data types and how variables are stored in various memory regions such as the Stack, Heap, Data, and BSS segements.
 
 ## Learning Objectives
 
-- Understand processes and process IDs
-- Learn PID and PPID concepts
-- Understand exit codes
-- Practice stdin and stdout
-- Use conditional execution
+- Understand data type sizes
+- Explore process memory segments
+- Learn Stack and Heap memory allocation
+- Understand pointers and memory addresses
+- Observe memory allocation during execution
 
 ---
 
-## Task 1 - Long Running Process
+## Program 1 - Data Type Sizes
 
 ### Compile
 
 ```bash
-gcc task1_alive.c -o task1
+gcc file1.c -o file1
+```
+
+### Run​‌
+```bash
+./file1
+```
+
+### Observation
+
+The program displays the size of common data types such as `char`, `int`, `float`, `double`, and pointers on a 64-bit Linux system.
+
+---
+
+## Program 2 - Memory Segment Mapping
+
+### Compile
+
+```bash
+gcc file2.c -o file2
 ```
 
 ### Run
 
 ```bash
-./task1 &
+./file2
 ```
 
-### Observation
+### Observation                                                                                                                                                 The program displays memory addresses of:
 
-The process remains active for a short period and can be monitored while running.
+- Global variables
+- Static variables
+- Heap variables
+- Local variables
+
+This demonstrates how different memory segments are organized.
 
 ---
 
-## Task 2 - Process Identity
+## Program 3 - Pointer and Heap Allocation
 
 ### Compile
 
 ```bash
-gcc task2_identity.c -o task2
+gcc file3.c -o file3
 ```
 
 ### Run
 
 ```bash
-./task2
+./file3
 ```
 
-### Observation
+### Observation                                                                                                                                               The program shows:
 
-Displays the Process ID (PID) and Parent Process ID (PPID), showing that every process has a unique identity.
+- Pointer address
+- Heap memory address
+- Stored value
+
+The pointer is stored on the Stack while dynamically allocated memory resides in the Heap.
 
 ---
 
-## Task 3 - Exit Codes
+## Memory Segments
 
-### Compile
-
-```bash
-gcc task3_exit.c -o task3
-```
-
-### Run
-
-```bash
-./task3
-echo $?
-```
-
-### Observation
-
-- `0` = Success
-- `1` = Failure
-
-Exit codes allow programs to communicate status to the operating system.
-
----
-
-## Task 4 - Standard Input and Output
-
-### Compile
-
-```bash
-gcc task4_input.c -o task4
-```
-
-### Run
-
-```bash
-./task4
-```
-
-### Observation
-
-Uses `scanf()` to receive user input and `printf()` to display output.
-
----
-
-## Task 5 - Conditional Execution
-
-### Compile
-
-```bash
-gcc task5_control.c -o task5
-```
-
-### Run
-
-```bash
-./task5
-```
-
-### Observation
-
-The program performs different actions based on user input and returns different exit codes.
+| Segment | Purpose |
+|----------|----------|
+| Text | Executable instructions |
+| Data | Initialized global variables |
+| BSS | Uninitialized global variables |
+| Heap | Dynamic memory allocation |
+| Stack | Local variables and function calls |
 
 ---
 
 ## Key Concepts
 
-- Programs execute as processes.
-- Every process has a PID and PPID.
-- Exit codes indicate success or failure.
-- stdin accepts user input.
-- stdout displays output.
-- Conditional statements control execution flow.
+- Data types occupy different amounts of memory.
+- Memory is divided into separate segments.                                                                                                    - Stack memory is managed automatically.
+- Heap memory is allocated using `malloc()`.
+- Pointers store memory addresses.
+- Virtual memory provides process isolation.
 
 ---
 
 ## Summary
 
-The lab demonstrated process creation, process identification, exit codes, user input/output, and interaction between C programs and the Linux operating system.
+The lab demonstrated data type sizes, memory segmentation, pointer usage, and Stack and Heap allocation in Linux. The result showed how programs organize and access memory during execution.
 
 ---
 
@@ -139,11 +114,12 @@ The lab demonstrated process creation, process identification, exit codes, user 
 
 | Command | Purpose |
 |----------|----------|
-| gcc file.c -o file | Compile program |
-| ./file | Run program |
-| ps | Show running processes |
-| ps aux | Detailed process list |
-| echo $? | Show exit code |
-| getpid() | Get process ID |
-| getppid() | Get parent process ID |
-| sleep() | Pause execution |
+| gcc file1.c -o file1 | Compile Program 1 |
+| gcc file2.c -o file2 | Compile Program 2 |
+| gcc file3.c -o file3 | Compile Program 3 |
+| ./file1 | Run Program 1 |
+| ./file2 | Run Program 2 |
+| ./file3 | Run Program 3 |
+| malloc() | Allocate Heap memory |
+| free() | Release Heap memory |
+| sizeof() | Get data type size |
