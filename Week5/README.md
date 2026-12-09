@@ -1,120 +1,67 @@
-# Lab 4.1 - Auditing Text and Initialized Data Segments using GDB
+# Lab 8.1 - CPU Scheduling with SJF (Preemptive and Non-Preemptive)
 
 ## Introduction
 
-This lab examines how executable programs are organized in memory. Using GDB, the `.text`, `.rodata`, `.data`, and `.bss` sections of an ELF executable are inspected.
+This task investigates CPU scheduling using the Shortest Job First (SJF) algorithm in both Preemptive and Non-Preemptive modes.
 
 ## Learning Objectives
 
-- Understand `.text`, `.rodata`, `.data`, and `.bss`
-- Compile programs with debugging symbols
-- Use GDB for memory inspection
-- Analyze ELF section layouts
-
-## Compile Program
-
-```bash
-gcc -g demo2.c -o demo2
-```
-
-## Run GDB
-
-```bash
-gdb ./demo2
-break 22
-run
-```
-
-## Key Commands
-
-```bash
-info files
-print &data_global_var
-x/wx &data_global_var
-print text_string_literal
-x/s text_string_literal
-```
-
-## Memory Sections
-
-| Section | Purpose |
-|----------|----------|
-| .text | Program instructions |
-| .rodata | Read-only strings and constants |
-| .data | Initialized global variables |
-| .bss | Uninitialized global variables |
+- Understand SJF scheduling
+- Compare Preemptive and Non-Preemptive methods
+- Calculate Waiting Time and Turnaround Time
+- Analyze scheduling performance using Gantt charts
 
 ## Observations
 
-- Function code stored in `.text`
-- String literals stored in `.rodata`
-- Initialized variables stored in `.data`
-- Uninitialized variables stored in `.bss`
+- SJF selects the process with the shortest burst time
+- Preemptive SJF can interrupt a running process. It does "context switching" according to lower burst time. It there is tiebreak FC>
+- Non-Preemptive SJF runs a process until completion. It does not have "context switching". It there is tiebreak FCFS rule is applie>
+- Preemptive SJF generally produced lower AWT and ATT in this CPU Scheduling task.
+
+## Formula
+
+- Turnaround Time (TT) = CT - AT
+- Waiting Time (WT) = TT - BT
 
 ## Summary
 
-The lab verified how Linux separates code, constants, and variables into different memory sections using GDB.
+This task compared Preemptive and Non-Preemptive SJF scheduling using Gantt charts, AWT, and ATT. The results showed that Preemptive SJF generally achieved better performance by reducing waiting time and turnaround time, although both methods can produce the same results in certain situations. The exercise strengthened understanding of CPU scheduling and process management concepts.
 
----
+------
 
-# Lab 4.2 - Auditing BSS, Heap and Stack Memory using GDB
+# Lab 8.2 - CPU Scheduling Algorithms
 
 ## Introduction
-
-This lab investigates the `.bss`, Heap, and Stack memory regions using GDB and Linux memory mapping tools.
+This lab implemented CPU scheduling algorithms including FCFS, SJF, Round Robin, Priority Scheduling, and SRTF. Gantt charts and scheduling metrics were calculated for each workload.
 
 ## Learning Objectives
+- Understand CPU scheduling algorithms
+- Draw Gantt charts
+- Calculate Completion Time (CT)
+- Calculate Turnaround Time (TAT)
+- Calculate Waiting Time (WT)
+- Calculate Average TAT and Average WT
 
-- Understand BSS, Heap, and Stack memory
-- Inspect process memory using GDB
-- Analyze virtual memory mappings
-- Understand heap and stack growth
+## Algorithms Used
+- First Come First Served (FCFS)
+- Non-Preemptive Shortest Job First (SJF)
+- Round Robin (RR)
+- Non-Preemptive Priority
+- Preemptive Priority
+- Shortest Remaining Time First (SRTF)
 
-## Compile Program
+## Formulas
 
-```bash
-gcc -g demo.c -o demo
-```
+TAT = CT - AT
 
-## Run GDB
+WT = TAT - BT
 
-```bash
-gdb ./demo
-break 22
-run
-```
+Average TAT = ΣTAT / n
 
-## Key Commands
+Average WT = ΣWT / n
 
-```bash
-info files
-print &bss_global_var
-info proc mappings
-print &stack_local_var
-print heap_ptr
-x/1wd heap_ptr
-continue
-quit
-```
-
-## Memory Regions
-
-| Region | Purpose |
-|----------|----------|
-| .bss | Uninitialized global variables |
-| Heap | Dynamic memory allocation |
-| Stack | Local variables and function calls |
-
-## Observations
-
-- `bss_global_var` located in `.bss`
-- `heap_ptr` located in Heap
-- `stack_local_var` located in Stack
-- Heap grows upward
-- Stack grows downward
-- ASLR may produce different addresses for each process instance
+## Observation
+All scheduling problems were solved using the required algorithms. Gantt charts, completion times, turnaround times, waiting times, and averages were calculated according to the given rules.
 
 ## Summary
-
-The lab verified the locations of BSS, Heap, and Stack memory regions and demonstrated Linux virtual memory organization using GDB. 
-
+The lab demonstrated the implementation and analysis of CPU scheduling algorithms. Different scheduling techniques produced different execution orders and performance metrics, illustrating how process scheduling affects system efficiency.
