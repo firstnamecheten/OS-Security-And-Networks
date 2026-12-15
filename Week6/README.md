@@ -1,4 +1,4 @@
-# Lab 9.1 - Functions, Fork and Process Creation
+# Lab 6.1 - Functions, Fork and Process Creation
 
 ## Introduction
 
@@ -80,7 +80,7 @@ This lab demonstrated function implementation and process management concepts in
 
 ---
 
-# Lab 9.2 - Classification of C Functions by Arguments and Return Values
+# Lab 6.2 - Classification of C Functions by Arguments and Return Values
 
 ## Introduction
 
@@ -120,7 +120,7 @@ The lab demonstrated all four classifications of C functions. It showed how func
 
 ---
 
-# Lab 9.3 - Process Creation, Execution and Synchronization
+# Lab 6.3 - Process Creation, Execution and Synchronization
 
 ## Introduction
 
