@@ -4,16 +4,16 @@
 This lab demonstrates how C structures can be used to simulate an Operating System Process Control Block (PCB). An array of PCB structures is used to represent an OS Process Table containing multiple processes. 
 
 ## Learning Objectives
-- Understand the purpose of a Process Control Block (PCB).
-- Learn how structures store related process information.
-- Use an array of structures to create a Process Table.
-- Understand process states, Program Counter, and CPU registers.
-- Learn the concepts of memory alignment, structure padding, and context switching.
+- Understand Process Control Blocks (PCBs)
+- Store process information using structures
+- Create a Process Table using an array of structures
+- Understand process states and context switching
+- Learn the concepts of memory alignment and structure padding.
 
-## How to Run the Code
-### Compile the Program
+### Compile and Run the Program
 ```bash
 gcc struct_PCB.c -o struct_PCB
+./struct_PCB
 ```
 
 ## What Result to Expect
@@ -24,17 +24,10 @@ The program should display an OS Process Table showing:
 - Program Counter (PC)
 - Burst Time
 
-Process states:
-- X = Running
-- R = Ready
-- W = Waiting
-
 ## Results
-- PID 101 is in the Running state.
-- PID 102 is in the Ready state.
-- PID 103 is in the Waiting state.
-- Process information is stored in a PCB structure.
-- Multiple PCB structures form the Process Table.
+- PID 101: Running (X)
+- PID 102: Ready (R)
+- PID 103: Waiting (W)
 
 ## Conclusion
-This lab demonstrated how structures and arrays can be used to create an OS Process Table. It improved understanding of PCB organization, process states, context switching, memory alignment, and structure padding.
+This lab demonstrated how structures and arrays can be used to create an OS Process Table and manage process information.
