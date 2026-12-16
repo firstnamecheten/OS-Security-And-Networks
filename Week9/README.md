@@ -25,9 +25,9 @@ The program should display an OS Process Table showing:
 - Burst Time
 
 ## Results
-- PID 101: Running (X)
-- PID 102: Ready (R)
-- PID 103: Waiting (W)
+- PID 101: Running (X) : 0x4000 (PC) : 50 (Burst)
+- PID 102: Ready (R)   : 0x5000 (PC) : 30 (Burst)
+- PID 103: Waiting (W) : 0x6000 (PC) : 80 (Burst)
 
 ## Conclusion
 This lab demonstrated how structures and arrays can be used to create an OS Process Table and manage process information.
