@@ -10,7 +10,7 @@ This lab demonstrates how C structures can be used to simulate an Operating Syst
 - Understand process states and context switching
 - Learn the concepts of memory alignment and structure padding.
 
-### Compile and Run the Program
+## Compile and Run 
 ```bash
 gcc struct_PCB.c -o struct_PCB
 ./struct_PCB
