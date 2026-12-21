@@ -1,4 +1,5 @@
-# Lab 8 - POSIX Threads and Parallel Performance
+# Lab 8 - Analysis of POSIX Threads: From Creation and Synchronization to Parallel Performance Evaluation
+
 
 ## Introduction
 This lab demonstrates thread creation, synchronization, concurrency, argument passing, and parallel execution using POSIX threads in C.
