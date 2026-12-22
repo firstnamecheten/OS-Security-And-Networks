@@ -14,22 +14,22 @@ This lab demonstrates thread creation, synchronization, concurrency, argument pa
 ## Compile and Run
 
 ```bash
-gcc thread.c -o thread -pthread
+gcc thread.c -o thread 
 ./thread
 
-gcc thread_join.c -o thread_join -pthread
+gcc thread_join.c -o thread_join 
 ./thread_join
 
-gcc loop_thread.c -o loop_thread -pthread
+gcc loop_thread.c -o loop_thread 
 ./loop_thread
 
-gcc pointer_arg.c -o pointer_arg -pthread
+gcc pointer_arg.c -o pointer_arg 
 ./pointer_arg
 
-gcc sequential_execution.c -o sequential_execution -pthread
+gcc sequential_execution.c -o sequential_execution 
 ./sequential_execution
 
-gcc parallel_execution.c -o parallel_execution -pthread
+gcc parallel_execution.c -o parallel_execution 
 ./parallel_execution
 ```
 
@@ -74,10 +74,10 @@ This task demonstrates thread creation, shared memory, and race conditions using
 ## Compile and Run
 
 ```bash
-gcc Bank_Account.c -o Bank_Account -pthread
+gcc Bank_Account.c -o Bank_Account 
 ./Bank_Account
 
-gcc buffer_condition.c -o buffer_condition -pthread
+gcc buffer_condition.c -o buffer_condition 
 ./buffer_condition
 ```
 
